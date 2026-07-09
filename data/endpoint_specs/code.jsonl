@@ -1,0 +1,12 @@
+{"family": "code", "foil": " output", "id": "code_0001", "prompt": "A program failure is an", "score_type": "logit_margin", "target": " error"}
+{"family": "code", "foil": " fix", "id": "code_0002", "prompt": "A defect in software is a", "score_type": "logit_margin", "target": " bug"}
+{"family": "code", "foil": " bug", "id": "code_0003", "prompt": "Repairing a defect is a", "score_type": "logit_margin", "target": " fix"}
+{"family": "code", "foil": " data", "id": "code_0004", "prompt": "Python source text is", "score_type": "logit_margin", "target": " code"}
+{"family": "code", "foil": " bug", "id": "code_0005", "prompt": "A check that verifies behavior is a", "score_type": "logit_margin", "target": " test"}
+{"family": "code", "foil": " file", "id": "code_0006", "prompt": "An identifier has a", "score_type": "logit_margin", "target": " name"}
+{"family": "code", "foil": " name", "id": "code_0007", "prompt": "A saved script is a", "score_type": "logit_margin", "target": " file"}
+{"family": "code", "foil": " file", "id": "code_0008", "prompt": "A row in source code is a", "score_type": "logit_margin", "target": " line"}
+{"family": "code", "foil": " fail", "id": "code_0009", "prompt": "A successful test result is", "score_type": "logit_margin", "target": " pass"}
+{"family": "code", "foil": " pass", "id": "code_0010", "prompt": "An unsuccessful test result is", "score_type": "logit_margin", "target": " fail"}
+{"family": "code", "foil": " string", "id": "code_0011", "prompt": "A Python collection of items is a", "score_type": "logit_margin", "target": " list"}
+{"family": "code", "foil": " list", "id": "code_0012", "prompt": "Text data in Python is a", "score_type": "logit_margin", "target": " string"}

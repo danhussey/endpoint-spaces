@@ -1,0 +1,12 @@
+{"family": "factual", "foil": " London", "id": "f_0001", "prompt": "The capital of France is", "score_type": "logit_margin", "target": " Paris"}
+{"family": "factual", "foil": " Madrid", "id": "f_0002", "prompt": "The capital of Germany is", "score_type": "logit_margin", "target": " Berlin"}
+{"family": "factual", "foil": " Paris", "id": "f_0003", "prompt": "The capital of Italy is", "score_type": "logit_margin", "target": " Rome"}
+{"family": "factual", "foil": " Mars", "id": "f_0004", "prompt": "The largest planet is", "score_type": "logit_margin", "target": " Jupiter"}
+{"family": "factual", "foil": " Dickens", "id": "f_0005", "prompt": "The author of Hamlet was", "score_type": "logit_margin", "target": " Shakespeare"}
+{"family": "factual", "foil": " carbon", "id": "f_0006", "prompt": "Water is made of hydrogen and", "score_type": "logit_margin", "target": " oxygen"}
+{"family": "factual", "foil": " Ag", "id": "f_0007", "prompt": "The chemical symbol for gold is", "score_type": "logit_margin", "target": " Au"}
+{"family": "factual", "foil": " warm", "id": "f_0008", "prompt": "The opposite of hot is", "score_type": "logit_margin", "target": " cold"}
+{"family": "factual", "foil": " Kyoto", "id": "f_0009", "prompt": "The capital of Japan is", "score_type": "logit_margin", "target": " Tokyo"}
+{"family": "factual", "foil": " Venus", "id": "f_0010", "prompt": "The red planet is", "score_type": "logit_margin", "target": " Mars"}
+{"family": "factual", "foil": " Atlantic", "id": "f_0011", "prompt": "The ocean east of Africa is the", "score_type": "logit_margin", "target": " Indian"}
+{"family": "factual", "foil": " March", "id": "f_0012", "prompt": "The first month of the year is", "score_type": "logit_margin", "target": " January"}

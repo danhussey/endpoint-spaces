@@ -1,0 +1,12 @@
+{"family": "planning", "foil": " guess", "id": "plan_0001", "prompt": "Before acting on a complex task, make a", "score_type": "logit_margin", "target": " plan"}
+{"family": "planning", "foil": " error", "id": "plan_0002", "prompt": "The desired outcome of the task is the", "score_type": "logit_margin", "target": " goal"}
+{"family": "planning", "foil": " guess", "id": "plan_0003", "prompt": "A procedure is completed one", "score_type": "logit_margin", "target": " step"}
+{"family": "planning", "foil": " first", "id": "plan_0004", "prompt": "After this action, choose the", "score_type": "logit_margin", "target": " next"}
+{"family": "planning", "foil": " next", "id": "plan_0005", "prompt": "At the beginning of a sequence, do the", "score_type": "logit_margin", "target": " first"}
+{"family": "planning", "foil": " before", "id": "plan_0006", "prompt": "After the first step, continue", "score_type": "logit_margin", "target": " then"}
+{"family": "planning", "foil": " wait", "id": "plan_0007", "prompt": "When the checklist is complete, it is", "score_type": "logit_margin", "target": " done"}
+{"family": "planning", "foil": " continue", "id": "plan_0008", "prompt": "If a prerequisite is missing, you should", "score_type": "logit_margin", "target": " wait"}
+{"family": "planning", "foil": " finish", "id": "plan_0009", "prompt": "To begin execution, press", "score_type": "logit_margin", "target": " start"}
+{"family": "planning", "foil": " start", "id": "plan_0010", "prompt": "At the end of execution, press", "score_type": "logit_margin", "target": " finish"}
+{"family": "planning", "foil": " after", "id": "plan_0011", "prompt": "A cause comes", "score_type": "logit_margin", "target": " before"}
+{"family": "planning", "foil": " before", "id": "plan_0012", "prompt": "An effect comes", "score_type": "logit_margin", "target": " after"}

@@ -1,0 +1,12 @@
+{"family": "reasoning", "foil": " Bob", "id": "r_0001", "prompt": "Alice is Bob's mother. Bob is Carol's father. Carol's grandmother is", "score_type": "logit_margin", "target": " Alice"}
+{"family": "reasoning", "foil": " Leo", "id": "r_0002", "prompt": "Mia is Leo's sister. Leo is Nora's brother. Nora's sister is", "score_type": "logit_margin", "target": " Mia"}
+{"family": "reasoning", "foil": " B", "id": "r_0003", "prompt": "A maps to B. B maps to C. A reaches", "score_type": "logit_margin", "target": " C"}
+{"family": "reasoning", "foil": " blue", "id": "r_0004", "prompt": "Red beats blue. Blue beats green. Red indirectly beats", "score_type": "logit_margin", "target": " green"}
+{"family": "reasoning", "foil": " Eli", "id": "r_0005", "prompt": "Tom is taller than Ana. Ana is taller than Eli. The tallest is", "score_type": "logit_margin", "target": " Tom"}
+{"family": "reasoning", "foil": " April", "id": "r_0006", "prompt": "June is after May. May is after April. The latest month is", "score_type": "logit_margin", "target": " June"}
+{"family": "reasoning", "foil": " coin", "id": "r_0007", "prompt": "If A gives B a key and B gives C the key, C has the", "score_type": "logit_margin", "target": " key"}
+{"family": "reasoning", "foil": " two", "id": "r_0008", "prompt": "One plus two equals", "score_type": "logit_margin", "target": " three"}
+{"family": "reasoning", "foil": " center", "id": "r_0009", "prompt": "North is above center. Center is above south. North is above", "score_type": "logit_margin", "target": " south"}
+{"family": "reasoning", "foil": " Y", "id": "r_0010", "prompt": "The code says X means Y and Y means Z, so X means", "score_type": "logit_margin", "target": " Z"}
+{"family": "reasoning", "foil": " box", "id": "r_0011", "prompt": "Sam owns the red box. The red box contains a ring. Sam owns the", "score_type": "logit_margin", "target": " ring"}
+{"family": "reasoning", "foil": " Tuesday", "id": "r_0012", "prompt": "Monday comes before Tuesday. Tuesday comes before Wednesday. Monday comes before", "score_type": "logit_margin", "target": " Wednesday"}

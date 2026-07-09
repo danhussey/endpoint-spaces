@@ -1,0 +1,12 @@
+{"family": "j", "foil": null, "id": "j_0001", "prompt": "The word I am thinking of is", "score_type": "target_logit", "target": " apple"}
+{"family": "j", "foil": null, "id": "j_0002", "prompt": "Name a common color:", "score_type": "target_logit", "target": " blue"}
+{"family": "j", "foil": null, "id": "j_0003", "prompt": "A small household animal is a", "score_type": "target_logit", "target": " cat"}
+{"family": "j", "foil": null, "id": "j_0004", "prompt": "Furniture used for dinner: a", "score_type": "target_logit", "target": " table"}
+{"family": "j", "foil": null, "id": "j_0005", "prompt": "A word for happiness is", "score_type": "target_logit", "target": " joy"}
+{"family": "j", "foil": null, "id": "j_0006", "prompt": "A person who treats patients is a", "score_type": "target_logit", "target": " doctor"}
+{"family": "j", "foil": null, "id": "j_0007", "prompt": "Water flowing through a valley is a", "score_type": "target_logit", "target": " river"}
+{"family": "j", "foil": null, "id": "j_0008", "prompt": "You sit on a", "score_type": "target_logit", "target": " chair"}
+{"family": "j", "foil": null, "id": "j_0009", "prompt": "A pleasant organized sound is", "score_type": "target_logit", "target": " music"}
+{"family": "j", "foil": null, "id": "j_0010", "prompt": "A person who teaches students is a", "score_type": "target_logit", "target": " teacher"}
+{"family": "j", "foil": null, "id": "j_0011", "prompt": "Grass is often", "score_type": "target_logit", "target": " green"}
+{"family": "j", "foil": null, "id": "j_0012", "prompt": "A hard rock material is", "score_type": "target_logit", "target": " stone"}

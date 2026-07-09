@@ -1,0 +1,12 @@
+{"family": "j_margin", "foil": " orange", "id": "jm_0001", "prompt": "Choose the intended word: fruit, red, crunchy:", "score_type": "logit_margin", "target": " apple"}
+{"family": "j_margin", "foil": " green", "id": "jm_0002", "prompt": "Choose the intended color: sky, ocean, clear:", "score_type": "logit_margin", "target": " blue"}
+{"family": "j_margin", "foil": " dog", "id": "jm_0003", "prompt": "Choose the intended animal: purrs, whiskers, pet:", "score_type": "logit_margin", "target": " cat"}
+{"family": "j_margin", "foil": " chair", "id": "jm_0004", "prompt": "Choose the intended object: dinner, legs, surface:", "score_type": "logit_margin", "target": " table"}
+{"family": "j_margin", "foil": " fear", "id": "jm_0005", "prompt": "Choose the intended feeling: delight, smile, glad:", "score_type": "logit_margin", "target": " joy"}
+{"family": "j_margin", "foil": " teacher", "id": "jm_0006", "prompt": "Choose the intended profession: hospital, patient, medicine:", "score_type": "logit_margin", "target": " doctor"}
+{"family": "j_margin", "foil": " mountain", "id": "jm_0007", "prompt": "Choose the intended place: water, banks, current:", "score_type": "logit_margin", "target": " river"}
+{"family": "j_margin", "foil": " table", "id": "jm_0008", "prompt": "Choose the intended furniture: sit, legs, back:", "score_type": "logit_margin", "target": " chair"}
+{"family": "j_margin", "foil": " noise", "id": "jm_0009", "prompt": "Choose the intended sound: melody, rhythm, song:", "score_type": "logit_margin", "target": " music"}
+{"family": "j_margin", "foil": " doctor", "id": "jm_0010", "prompt": "Choose the intended profession: classroom, lesson, student:", "score_type": "logit_margin", "target": " teacher"}
+{"family": "j_margin", "foil": " blue", "id": "jm_0011", "prompt": "Choose the intended color: grass, leaf, spring:", "score_type": "logit_margin", "target": " green"}
+{"family": "j_margin", "foil": " paper", "id": "jm_0012", "prompt": "Choose the intended material: rock, hard, gray:", "score_type": "logit_margin", "target": " stone"}

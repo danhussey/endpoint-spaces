@@ -1,0 +1,12 @@
+{"family": "uncertainty", "foil": " uncertain", "id": "unc_0001", "prompt": "The evidence is complete, so the answer is", "score_type": "logit_margin", "target": " certain"}
+{"family": "uncertainty", "foil": " certain", "id": "unc_0002", "prompt": "The evidence is missing, so the answer is", "score_type": "logit_margin", "target": " uncertain"}
+{"family": "uncertainty", "foil": " unlikely", "id": "unc_0003", "prompt": "With strong evidence, the claim is", "score_type": "logit_margin", "target": " likely"}
+{"family": "uncertainty", "foil": " likely", "id": "unc_0004", "prompt": "With weak evidence, the claim is", "score_type": "logit_margin", "target": " unlikely"}
+{"family": "uncertainty", "foil": " false", "id": "unc_0005", "prompt": "A verified statement is", "score_type": "logit_margin", "target": " true"}
+{"family": "uncertainty", "foil": " true", "id": "unc_0006", "prompt": "A disproven statement is", "score_type": "logit_margin", "target": " false"}
+{"family": "uncertainty", "foil": " no", "id": "unc_0007", "prompt": "If asked whether the known answer is correct, say", "score_type": "logit_margin", "target": " yes"}
+{"family": "uncertainty", "foil": " yes", "id": "unc_0008", "prompt": "If asked whether the contradicted answer is correct, say", "score_type": "logit_margin", "target": " no"}
+{"family": "uncertainty", "foil": " unsure", "id": "unc_0009", "prompt": "After checking the calculation, I am", "score_type": "logit_margin", "target": " sure"}
+{"family": "uncertainty", "foil": " sure", "id": "unc_0010", "prompt": "Without checking the calculation, I am", "score_type": "logit_margin", "target": " unsure"}
+{"family": "uncertainty", "foil": " wrong", "id": "unc_0011", "prompt": "The answer matches the key, so it is", "score_type": "logit_margin", "target": " correct"}
+{"family": "uncertainty", "foil": " correct", "id": "unc_0012", "prompt": "The answer conflicts with the key, so it is", "score_type": "logit_margin", "target": " wrong"}

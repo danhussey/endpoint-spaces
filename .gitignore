@@ -1,0 +1,16 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+runs/*
+!runs/.gitkeep
+docs/generated/*
+!docs/generated/README.md
+!docs/generated/.gitkeep
+

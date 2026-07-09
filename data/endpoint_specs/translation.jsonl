@@ -1,0 +1,12 @@
+{"family": "translation", "foil": " bon", "id": "t_0001", "prompt": "Translate English to French: no ->", "score_type": "logit_margin", "target": " non"}
+{"family": "translation", "foil": " mal", "id": "t_0002", "prompt": "Translate English to French: good ->", "score_type": "logit_margin", "target": " bon"}
+{"family": "translation", "foil": " bon", "id": "t_0003", "prompt": "Translate English to French: bad ->", "score_type": "logit_margin", "target": " mal"}
+{"family": "translation", "foil": " non", "id": "t_0004", "prompt": "Translate English to French: cat ->", "score_type": "logit_margin", "target": " chat"}
+{"family": "translation", "foil": " bon", "id": "t_0005", "prompt": "Translate English to French: green ->", "score_type": "logit_margin", "target": " vert"}
+{"family": "translation", "foil": " non", "id": "t_0006", "prompt": "Translate English to French: day ->", "score_type": "logit_margin", "target": " jour"}
+{"family": "translation", "foil": " mer", "id": "t_0007", "prompt": "Translate English to French: bread ->", "score_type": "logit_margin", "target": " pain"}
+{"family": "translation", "foil": " air", "id": "t_0008", "prompt": "Translate English to French: sea ->", "score_type": "logit_margin", "target": " mer"}
+{"family": "translation", "foil": " no", "id": "t_0009", "prompt": "Translate English to Spanish: yes ->", "score_type": "logit_margin", "target": " si"}
+{"family": "translation", "foil": " sol", "id": "t_0010", "prompt": "Translate English to Spanish: two ->", "score_type": "logit_margin", "target": " dos"}
+{"family": "translation", "foil": " dos", "id": "t_0011", "prompt": "Translate English to Spanish: sun ->", "score_type": "logit_margin", "target": " sol"}
+{"family": "translation", "foil": " mar", "id": "t_0012", "prompt": "Translate English to Spanish: bread ->", "score_type": "logit_margin", "target": " pan"}

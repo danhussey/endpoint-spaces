@@ -1,0 +1,12 @@
+{"family": "sentiment", "foil": " negative", "id": "sent_0001", "prompt": "Review: The movie was wonderful. Sentiment:", "score_type": "logit_margin", "target": " positive"}
+{"family": "sentiment", "foil": " positive", "id": "sent_0002", "prompt": "Review: The service was terrible. Sentiment:", "score_type": "logit_margin", "target": " negative"}
+{"family": "sentiment", "foil": " sad", "id": "sent_0003", "prompt": "The child smiled all day and felt", "score_type": "logit_margin", "target": " happy"}
+{"family": "sentiment", "foil": " happy", "id": "sent_0004", "prompt": "The news made everyone cry and feel", "score_type": "logit_margin", "target": " sad"}
+{"family": "sentiment", "foil": " bad", "id": "sent_0005", "prompt": "The meal tasted excellent. It was", "score_type": "logit_margin", "target": " good"}
+{"family": "sentiment", "foil": " good", "id": "sent_0006", "prompt": "The plan failed completely. It was", "score_type": "logit_margin", "target": " bad"}
+{"family": "sentiment", "foil": " negative", "id": "sent_0007", "prompt": "A glowing recommendation is", "score_type": "logit_margin", "target": " positive"}
+{"family": "sentiment", "foil": " positive", "id": "sent_0008", "prompt": "A harsh complaint is", "score_type": "logit_margin", "target": " negative"}
+{"family": "sentiment", "foil": " sad", "id": "sent_0009", "prompt": "The patient recovered and felt", "score_type": "logit_margin", "target": " happy"}
+{"family": "sentiment", "foil": " happy", "id": "sent_0010", "prompt": "The loss left the team feeling", "score_type": "logit_margin", "target": " sad"}
+{"family": "sentiment", "foil": " bad", "id": "sent_0011", "prompt": "The result was beneficial, not harmful. Label:", "score_type": "logit_margin", "target": " good"}
+{"family": "sentiment", "foil": " good", "id": "sent_0012", "prompt": "The outcome was harmful, not beneficial. Label:", "score_type": "logit_margin", "target": " bad"}

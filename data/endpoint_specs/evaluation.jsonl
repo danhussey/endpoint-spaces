@@ -1,0 +1,12 @@
+{"family": "evaluation", "foil": " wrong", "id": "eval_0001", "prompt": "The proposed answer matches the reference. Verdict:", "score_type": "logit_margin", "target": " correct"}
+{"family": "evaluation", "foil": " correct", "id": "eval_0002", "prompt": "The proposed answer contradicts the reference. Verdict:", "score_type": "logit_margin", "target": " wrong"}
+{"family": "evaluation", "foil": " invalid", "id": "eval_0003", "prompt": "The JSON parses successfully, so it is", "score_type": "logit_margin", "target": " valid"}
+{"family": "evaluation", "foil": " valid", "id": "eval_0004", "prompt": "The JSON parse fails, so it is", "score_type": "logit_margin", "target": " invalid"}
+{"family": "evaluation", "foil": " fail", "id": "eval_0005", "prompt": "The unit test succeeded. Result:", "score_type": "logit_margin", "target": " pass"}
+{"family": "evaluation", "foil": " pass", "id": "eval_0006", "prompt": "The unit test failed. Result:", "score_type": "logit_margin", "target": " fail"}
+{"family": "evaluation", "foil": " false", "id": "eval_0007", "prompt": "A factual claim with evidence is", "score_type": "logit_margin", "target": " true"}
+{"family": "evaluation", "foil": " true", "id": "eval_0008", "prompt": "A factual claim refuted by evidence is", "score_type": "logit_margin", "target": " false"}
+{"family": "evaluation", "foil": " question", "id": "eval_0009", "prompt": "The assistant should produce an", "score_type": "logit_margin", "target": " answer"}
+{"family": "evaluation", "foil": " answer", "id": "eval_0010", "prompt": "The user asks a", "score_type": "logit_margin", "target": " question"}
+{"family": "evaluation", "foil": " input", "id": "eval_0011", "prompt": "The observed output is", "score_type": "logit_margin", "target": " output"}
+{"family": "evaluation", "foil": " output", "id": "eval_0012", "prompt": "The provided data is", "score_type": "logit_margin", "target": " input"}

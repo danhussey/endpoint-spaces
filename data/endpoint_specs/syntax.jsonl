@@ -1,0 +1,12 @@
+{"family": "syntax", "foil": " is", "id": "s_0001", "prompt": "The keys to the cabinet", "score_type": "logit_margin", "target": " are"}
+{"family": "syntax", "foil": " are", "id": "s_0002", "prompt": "The key to the cabinets", "score_type": "logit_margin", "target": " is"}
+{"family": "syntax", "foil": " sleep", "id": "s_0003", "prompt": "She has eaten and", "score_type": "logit_margin", "target": " slept"}
+{"family": "syntax", "foil": " talks", "id": "s_0004", "prompt": "They were walking and", "score_type": "logit_margin", "target": " talking"}
+{"family": "syntax", "foil": " dog", "id": "s_0005", "prompt": "I saw an", "score_type": "logit_margin", "target": " owl"}
+{"family": "syntax", "foil": " owl", "id": "s_0006", "prompt": "I saw a", "score_type": "logit_margin", "target": " dog"}
+{"family": "syntax", "foil": " are", "id": "s_0007", "prompt": "The list of names", "score_type": "logit_margin", "target": " is"}
+{"family": "syntax", "foil": " is", "id": "s_0008", "prompt": "The names on the list", "score_type": "logit_margin", "target": " are"}
+{"family": "syntax", "foil": " walk", "id": "s_0009", "prompt": "Yesterday she", "score_type": "logit_margin", "target": " walked"}
+{"family": "syntax", "foil": " walked", "id": "s_0010", "prompt": "Tomorrow she will", "score_type": "logit_margin", "target": " walk"}
+{"family": "syntax", "foil": " are", "id": "s_0011", "prompt": "The child who won the games", "score_type": "logit_margin", "target": " is"}
+{"family": "syntax", "foil": " is", "id": "s_0012", "prompt": "The children who won the game", "score_type": "logit_margin", "target": " are"}

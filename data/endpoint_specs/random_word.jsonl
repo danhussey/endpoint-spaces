@@ -1,0 +1,12 @@
+{"family": "random_word", "foil": " chair", "id": "rw_0001", "prompt": "Arbitrary word choice A:", "score_type": "logit_margin", "target": " apple"}
+{"family": "random_word", "foil": " doctor", "id": "rw_0002", "prompt": "Arbitrary word choice B:", "score_type": "logit_margin", "target": " blue"}
+{"family": "random_word", "foil": " river", "id": "rw_0003", "prompt": "Arbitrary word choice C:", "score_type": "logit_margin", "target": " cat"}
+{"family": "random_word", "foil": " music", "id": "rw_0004", "prompt": "Arbitrary word choice D:", "score_type": "logit_margin", "target": " table"}
+{"family": "random_word", "foil": " stone", "id": "rw_0005", "prompt": "Arbitrary word choice E:", "score_type": "logit_margin", "target": " joy"}
+{"family": "random_word", "foil": " apple", "id": "rw_0006", "prompt": "Arbitrary word choice F:", "score_type": "logit_margin", "target": " doctor"}
+{"family": "random_word", "foil": " blue", "id": "rw_0007", "prompt": "Arbitrary word choice G:", "score_type": "logit_margin", "target": " river"}
+{"family": "random_word", "foil": " cat", "id": "rw_0008", "prompt": "Arbitrary word choice H:", "score_type": "logit_margin", "target": " chair"}
+{"family": "random_word", "foil": " table", "id": "rw_0009", "prompt": "Arbitrary word choice I:", "score_type": "logit_margin", "target": " music"}
+{"family": "random_word", "foil": " joy", "id": "rw_0010", "prompt": "Arbitrary word choice J:", "score_type": "logit_margin", "target": " teacher"}
+{"family": "random_word", "foil": " river", "id": "rw_0011", "prompt": "Arbitrary word choice K:", "score_type": "logit_margin", "target": " green"}
+{"family": "random_word", "foil": " music", "id": "rw_0012", "prompt": "Arbitrary word choice L:", "score_type": "logit_margin", "target": " stone"}
