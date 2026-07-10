@@ -6,8 +6,10 @@ subspaces rather than only against the residual-stream remainder. It builds
 J-space and other endpoint spaces from residual-stream endpoint gradients, then
 evaluates cross-family projection energy against random rank-matched controls.
 
-For the main technical writeup, see
-[`docs/endpoint-spaces-technical-rundown.md`](docs/endpoint-spaces-technical-rundown.md).
+Start with the accessible one-page report,
+[`Is J-space special?`](docs/is-j-space-special.md). The
+[`technical rundown`](docs/endpoint-spaces-technical-rundown.md) contains the
+methods, full tables, bootstrap intervals, and run details.
 
 ## Quickstart
 
