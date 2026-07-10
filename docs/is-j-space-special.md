@@ -30,14 +30,7 @@ one layer. The gradient is an arrow: locally, it shows the change to the hidden
 state that would increase the endpoint fastest. It is sometimes called an
 endpoint gradient.
 
-```mermaid
-flowchart LR
-    A[Prompt] --> B[Hidden state]
-    B --> C[Score an answer]
-    C --> D[Calculate its gradient]
-    D --> E[Find directions shared across prompts]
-    E --> F[Test on new prompts]
-```
+![Three steps from an endpoint gradient to a fitted space and a held-out projection](assets/endpoint-gradient-explainer.png)
 
 We collected these arrows for 13 families, including verbal targets, random
 words, reasoning, factual recall, translation, sentiment, safety, uncertainty,
@@ -66,20 +59,18 @@ Projection energy measures local linear geometry. It does not measure task
 accuracy, and it is not a substitute for changing the model and observing its
 behaviour.
 
+## Why so many controls?
+
+Finding a J-space is only the first observation. Each control tests a less
+interesting explanation for it.
+
+![The alternative explanation tested by each control and what the comparison showed](assets/control-logic.png)
+
 ## What happened
 
-These are the comparisons that mattered. Each value is mean self-space
-projection energy on held-out prompts.
+The first comparison asks where a rank-eight space gets its explanatory power.
 
-| Model | Endpoint family | Rank 1 | Rank 8 | Rank 1 as share of rank 8 |
-|---|---|---:|---:|---:|
-| GPT-2 small | J / verbal target | 19.3% | 23.5% | 82% |
-| GPT-2 small | J target-vs-foil margin | 7.6% | 26.1% | 29% |
-| GPT-2 small | Random words | 0.5% | 28.4% | 2% |
-| GPT-2 small | Uncertainty | 9.6% | 59.6% | 16% |
-| Qwen2.5-0.5B | J / verbal target | 13.8% | 18.5% | 75% |
-| Qwen2.5-0.5B | Random words | 8.2% | 32.9% | 25% |
-| Qwen2.5-0.5B | Translation | 59.0% | 78.2% | 75% |
+![Rank-one contribution and the contribution added by directions two through eight for four GPT-2 endpoint families](assets/gpt2-compression.png)
 
 In GPT-2, one J direction captured 19.3% of held-out J-gradient energy on
 average. Expanding the space from one direction to eight raised the score only
@@ -92,13 +83,13 @@ have shared geometry, but in this run it took several directions to describe
 it. That control makes the GPT-2 J result more interesting: the first J
 direction was not merely a generic property of scoring words.
 
-![Projection energy across ranks for the GPT-2 endpoint families](assets/controlled-rank-sweep.png)
-
 Two results prevent a broader claim. First, uncertainty produced a much
 stronger rank-eight space than J in GPT-2. Second, translation in Qwen was both
 strong and highly compressed: one direction captured 59.0%, compared with
 13.8% for J. Low-dimensional endpoint geometry is therefore not exclusive to
 verbal targets.
+
+![Rank-one and rank-eight projection energy for selected endpoint families in GPT-2 and Qwen](assets/cross-model-compression.png)
 
 The definition of the endpoint also mattered. Replacing the raw score for a J
 target with a target-minus-foil margin cut the GPT-2 rank-one score from 19.3%
