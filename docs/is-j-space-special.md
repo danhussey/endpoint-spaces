@@ -16,6 +16,45 @@ Direction one therefore contains 82% of what all eight directions capture
 together. The effect is far above a random one-dimensional line, but it changes
 when the word score changes and it is not unique to verbal targets.
 
+## What this project is responding to
+
+This experiment began as a response to Anthropic's July 2026 article
+[“A global workspace in language models”](https://www.anthropic.com/research/global-workspace)
+and the accompanying paper,
+[“Verbalizable Representations Form a Global Workspace in Language Models”](https://transformer-circuits.pub/2026/workspace/).
+
+Anthropic's Jacobian lens, or J-lens, finds a direction for each vocabulary
+token at each layer. It estimates that direction by averaging how a small
+activation change would affect the chance of producing the token now or later,
+across a large collection of contexts. The token-linked directions collectively
+define what the paper calls J-space.
+
+The paper then uses direct swaps, ablations, and structural analyses to argue
+that these verbalizable representations support report, deliberate modulation,
+some internal reasoning, flexible reuse, and selective routing for flexible
+rather than automatic processing. Those results motivate its global-workspace
+interpretation.
+
+Our response asks a narrower prior question: **how much of J-space's apparent
+geometric specialness follows from defining directions through an output
+endpoint?** If factual recall, translation, certainty, safety, syntax, and
+arbitrary word choices also produce recurring directions under a comparable
+procedure, coherent endpoint geometry alone cannot establish that verbal-target
+directions are unique.
+
+| | Anthropic study | This pilot |
+|---|---|---|
+| Question | Do verbalizable representations function as a global workspace? | Are verbal-target directions more concentrated than directions defined by other answer scores? |
+| Object | Token-indexed sparse frame: corpus-averaged J-lens vectors used in sparse, non-negative combinations | Ordinary linear space: prompt-specific gradients grouped by endpoint family and summarized with SVD |
+| Evidence | Readouts, causal swaps, ablations, flexible reuse, task selectivity, layer structure, and broadcast connectivity | Percentage captured, one-versus-eight-direction sweeps, random lines, endpoint-family controls, and a second small model |
+| Models | Production Claude 4.5 and 4.6 families across the paper's experiments | GPT-2 small and Qwen2.5-0.5B, at one layer each |
+
+**This is not a direct replication or refutation.** The paper explicitly
+describes J-space as a sparse subframe, not a low-rank linear subspace; its
+token-direction matrix can be full-rank. “One direction” here means one SVD
+direction summarizing eight prompt-specific gradients. It is our compression
+test, not Anthropic's definition of J-space.
+
 ## From one example to a fitted direction
 
 For a prompt such as `Grass is often`, we preselect `green` and calculate the
@@ -98,6 +137,12 @@ absolute scale. Concentration in one direction is not unique to verbal targets.
 Recurring directions for answer scores appear to be common. GPT-2's
 preselected-target setup has a first direction far above chance, but the result
 depends on the score definition and the model.
+
+Relative to Anthropic's study, this does not challenge the reported causal
+swaps, reasoning effects, task selectivity, or broadcast structure. It changes
+the evidential role of the geometry: coherent or low-dimensional endpoint
+directions should be compared with other endpoint-defined spaces before being
+treated as distinctive evidence for a workspace.
 
 “J-space” is too broad a name for the object measured here. A precise report
 should state the prompt family, answer score, model layer, and number of fitted

@@ -44,6 +44,7 @@
     .takeaway,
     .definitions,
     .examples,
+    .response-map,
     .footer-note {
       width: min(100% - 40px, 760px);
       margin-inline: auto;
@@ -106,6 +107,11 @@
 
     p {
       margin: 0 0 1.15em;
+    }
+
+    a {
+      color: var(--blue);
+      text-underline-offset: 3px;
     }
 
     code {
@@ -183,6 +189,50 @@
       color: var(--muted);
       font-size: 0.9rem;
       line-height: 1.45;
+    }
+
+    .response-map {
+      margin-top: 30px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .response-row {
+      display: grid;
+      grid-template-columns: 125px 1fr 1fr;
+      gap: 22px;
+      padding: 16px 0;
+    }
+
+    .response-row + .response-row {
+      border-top: 1px solid var(--rule);
+    }
+
+    .response-row > b {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .response-row span {
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .response-row span b {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .relation-note {
+      margin: 28px 0;
+      padding: 20px 0;
+      border-top: 2px solid var(--coral);
+      border-bottom: 1px solid var(--rule);
     }
 
     figure {
@@ -280,6 +330,11 @@
         gap: 6px;
       }
 
+      .response-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
       .definition,
       .definition + .definition {
         padding: 15px 0;
@@ -335,6 +390,41 @@
     <aside class="takeaway">
       <strong>The short version:</strong> In GPT-2, gradients for preselected target words are unusually concentrated in one fitted direction. The effect is far above a random line, but it depends on how the word is scored and is not unique: Qwen's translation choices form a much stronger one-direction pattern.
     </aside>
+
+    <article class="prose">
+      <h2>What this project is responding to</h2>
+      <p>This experiment began as a response to Anthropic's July 2026 article <a href="https://www.anthropic.com/research/global-workspace">“A global workspace in language models”</a> and the accompanying paper, <a href="https://transformer-circuits.pub/2026/workspace/">“Verbalizable Representations Form a Global Workspace in Language Models.”</a></p>
+      <p>Anthropic's Jacobian lens, or J-lens, finds a direction for each vocabulary token at each layer. That direction is estimated by averaging how a small activation change would affect the chance of producing the token now or later, across a large collection of contexts. The token-linked directions collectively define what the paper calls J-space.</p>
+      <p>The paper then asks whether these verbalizable representations do more than predict words. Through direct swaps and ablations, it reports that they support verbal report, can be deliberately brought to mind, causally mediate some internal reasoning, can feed several different downstream tasks, and are used selectively for flexible rather than automatic processing. Those functional results, together with structural evidence about broadcasting and limited capacity, motivate the global-workspace interpretation.</p>
+      <p>Our response asks a narrower prior question: <strong>how much of J-space's apparent geometric specialness follows from defining directions through an output endpoint?</strong> If factual recall, translation, certainty, safety, syntax, and arbitrary word choices also produce recurring directions under a comparable procedure, then coherent endpoint geometry alone cannot establish that verbal-target directions are unique.</p>
+    </article>
+
+    <section class="response-map" aria-label="Comparison between the Anthropic study and this pilot">
+      <div class="response-row">
+        <b>Question</b>
+        <span><b>Anthropic study</b>Do verbalizable representations function as a global workspace?</span>
+        <span><b>This pilot</b>Are verbal-target directions geometrically more concentrated than directions defined by other answer scores?</span>
+      </div>
+      <div class="response-row">
+        <b>Object</b>
+        <span><b>Anthropic study</b>A token-indexed sparse frame: corpus-averaged J-lens vectors combined through sparse, non-negative decompositions.</span>
+        <span><b>This pilot</b>An ordinary linear space: prompt-specific gradients grouped by endpoint family and summarized with SVD.</span>
+      </div>
+      <div class="response-row">
+        <b>Evidence</b>
+        <span><b>Anthropic study</b>Readouts, causal swaps, ablations, flexible reuse, task selectivity, layer structure, and broadcast connectivity.</span>
+        <span><b>This pilot</b>Percentage of new gradients captured, one-versus-eight-direction sweeps, random lines, endpoint-family controls, and a second small model.</span>
+      </div>
+      <div class="response-row">
+        <b>Models</b>
+        <span><b>Anthropic study</b>Production Claude models from the 4.5 and 4.6 families across its experiments.</span>
+        <span><b>This pilot</b>GPT-2 small and Qwen2.5-0.5B, at one layer each.</span>
+      </div>
+    </section>
+
+    <article class="prose">
+      <p class="relation-note"><strong>This is not a direct replication or refutation.</strong> The original paper explicitly describes J-space as a sparse subframe, not a low-rank linear subspace; its token-direction matrix can be full-rank. “One direction” in our report means one SVD direction summarizing eight prompt-specific gradients. It is our compression test, not Anthropic's definition of J-space.</p>
+    </article>
 
     <article class="prose">
       <h2>Start with one answer</h2>
@@ -431,6 +521,7 @@
     <article class="prose">
       <h2>Where this leaves the claim</h2>
       <p>Recurring directions for answer scores appear to be common. GPT-2's preselected-target setup has a first direction far above chance, but the result changes when the target is scored against an alternative and when the model changes.</p>
+      <p>Relative to Anthropic's study, this does not challenge the reported causal swaps, reasoning effects, task selectivity, or broadcast structure. It changes the evidential role of the geometry: low-dimensional or coherent endpoint directions should be compared with other endpoint-defined spaces before being treated as distinctive evidence for a workspace.</p>
       <p>“J-space” is therefore too broad a name for the object we measured. A precise report should state the prompt family, the answer score, the layer, and the number of fitted directions. Our result does not establish a universal verbal direction, a one-dimensional account of language, or a privileged internal workspace.</p>
 
       <aside class="limits">

@@ -2,6 +2,13 @@
 
 ## Intended message
 
+- This project is a response to Anthropic's 2026 J-space/global-workspace
+  research. It tests a null hypothesis for one part of that work: whether
+  recurring endpoint geometry is common rather than unique to verbalizable
+  representations.
+- It is not a direct reproduction. Anthropic's J-space is a token-indexed sparse
+  frame built from corpus-averaged future-output Jacobians. Our spaces are
+  low-rank SVD summaries of prompt-specific gradients.
 - A gradient is an arrow through a model's hidden-state space: the local change
   that would increase a preselected answer score.
 - “Target” means chosen by the experimenter, not the model's most likely answer.
@@ -21,27 +28,35 @@
 
 ## Suggested narrative
 
-1. **Opening image:** nudging a model's hidden state to make one answer more
+1. **Name the source:** link Anthropic's article and paper. State their
+   global-workspace claim and the causal evidence supporting it.
+2. **State our response:** before treating the geometry as distinctive, compare
+   it with spaces constructed from other answer endpoints.
+3. **Draw the boundary:** their J-space is a sparse subframe; our rank-one and
+   rank-eight spaces are ordinary linear SVD fits. We test one geometric null,
+   not the full workspace claim.
+4. **Opening image:** nudging a model's hidden state to make one answer more
    likely. Ask whether different prompts call for the same nudge.
-2. **Define the object:** an answer-score gradient is an arrow, not a neuron or
+5. **Define the object:** an answer-score gradient is an arrow, not a neuron or
    concept. Eight arrows fit a line or higher-dimensional space.
-3. **Explain rank:** rank one is a line; rank two is a plane; rank eight keeps
+6. **Explain rank:** rank one is a line; rank two is a plane; rank eight keeps
    eight independent directions. The result is concentrated when rank one
    already captures most of the rank-eight total.
-4. **Explain the score:** split a new arrow into the part along the fitted
+7. **Explain the score:** split a new arrow into the part along the fitted
    directions and the part outside. The percentage captured compares their
    squared lengths.
-5. **Explain the comparisons:** the first checks remove chance and scoring
+8. **Explain the comparisons:** the first checks remove chance and scoring
    artifacts. The broader family and model comparisons test whether recurring
    answer-score directions are common.
-6. **Give the GPT-2 result:** the direct verbal-target score gets most of its
+9. **Give the GPT-2 result:** the direct verbal-target score gets most of its
    eight-direction total from direction one. Arbitrary word pairs and
    certainty/correctness choices get most of theirs from later directions.
-7. **Complicate the result:** Qwen translation is stronger and equally
+10. **Complicate the result:** Qwen translation is stronger and equally
    concentrated. Verbal targets are not the sole one-direction pattern.
-8. **Land the claim:** the interesting result is narrower than “a privileged
-   workspace” and stronger than “any word endpoint does this.”
-9. **Close with the next test:** more prompts, layer sweeps, and causal
+11. **Return to Anthropic:** our result changes what the geometry alone can
+   establish, while leaving the paper's causal and functional evidence
+   untested.
+12. **Close with the next test:** more prompts, layer sweeps, and causal
    interventions.
 
 ## Figure sequence
@@ -58,6 +73,10 @@
 
 ## Claims to avoid
 
+- “We reproduced or refuted Anthropic's J-space.” The mathematical objects and
+  evidence are different.
+- “Anthropic claimed J-space is rank one.” Their paper explicitly describes it
+  as a sparse subframe whose token-direction matrix can be full-rank.
 - “J-space is one-dimensional.” The measured gradients still have substantial
   components outside the first fitted direction.
 - “J-space is unique.” Translation in Qwen is a direct counterexample here.

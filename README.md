@@ -5,6 +5,10 @@ J-space should be compared against matched endpoint-defined residual-stream
 subspaces rather than only against the residual-stream remainder. It builds
 J-space and other endpoint spaces from residual-stream endpoint gradients, then
 evaluates cross-family projection energy against random rank-matched controls.
+The experiment was developed in response to Anthropic's
+[J-space/global-workspace research](https://www.anthropic.com/research/global-workspace),
+as a limited null-model test of the geometry rather than a reproduction of its
+causal global-workspace evidence.
 
 Start with the accessible report,
 [`Is verbal-target geometry special?`](docs/is-j-space-special.md). The

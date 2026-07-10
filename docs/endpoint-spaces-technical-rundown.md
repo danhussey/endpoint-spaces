@@ -1,5 +1,13 @@
 # Every Endpoint Has Its Space
 
+This project was prompted by Anthropic's article
+[“A global workspace in language models”](https://www.anthropic.com/research/global-workspace)
+and the accompanying paper,
+[“Verbalizable Representations Form a Global Workspace in Language Models”](https://transformer-circuits.pub/2026/workspace/).
+That work uses a corpus-averaged, token-indexed Jacobian lens and argues from
+causal interventions, task selectivity, flexible reuse, and structural evidence
+that its J-space functions as a global workspace.
+
 This repo tested a deliberately deflationary null model for J-space:
 
 > Any behavioral endpoint induces residual-stream directions. J-space should be
@@ -11,9 +19,12 @@ was to build a reproducible open-model harness that can ask whether J-space
 looks uniquely special, or whether it is one instance of a broader
 endpoint-space phenomenon.
 
-This is not a direct reproduction of any closed-model J-space result. The repo
-uses open causal language models so that endpoint definitions, gradients,
-subspaces, splits, and metrics are all inspectable.
+This is not a direct reproduction of that result. Anthropic's J-space is a
+sparse subframe built from J-lens vectors, not an ordinary low-rank subspace.
+This repo fits linear SVD subspaces over prompt-specific endpoint gradients in
+open causal language models so that endpoint definitions, gradients, splits,
+and metrics are inspectable. It tests whether low-dimensional endpoint geometry
+is common; it does not test the paper's broader causal global-workspace claim.
 
 ## What We Measured
 
