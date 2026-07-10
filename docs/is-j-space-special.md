@@ -1,119 +1,159 @@
-# Is J-space special?
+# Is verbal-target geometry special?
 
-*A small experiment on the geometry behind a language model's answers*
+*A test of the idea sometimes called J-space*
 
-Suppose you could reach into a language model halfway through a response and
-nudge its hidden state. Which way would you push to make a particular answer
-more likely?
+For each prompt, we chose a target word in advance and calculated the
+hidden-state change that would increase that word's output score. The target was
+chosen by us; it was not necessarily the model's most likely answer.
 
-That direction can be calculated. Do it for many prompts and the directions may
-line up. When they do, they define a small region of the model's much larger
-hidden-state space. In this project, **J-space** is the region found from verbal
-targets: directions that make selected next words more likely.
+That change is a gradient, which we can picture as an arrow. We used eight
+examples to fit the line or higher-dimensional space that best summarized their
+arrows, then tested it on four different examples.
 
-Is this geometry peculiar to verbal output? Would factual recall, translation,
-uncertainty, syntax, or refusal produce their own spaces if measured in exactly
-the same way?
+The main result is specific. In GPT-2, one fitted direction captured an average
+of 19.3% of each new verbal-target gradient. Eight directions captured 23.5%.
+Direction one therefore contains 82% of what all eight directions capture
+together. The effect is far above a random one-dimensional line, but it changes
+when the word score changes and it is not unique to verbal targets.
 
-We tested that question in GPT-2 small and Qwen2.5-0.5B. We recovered a coherent,
-unusually compressed J-space in GPT-2. We also found strong low-dimensional
-spaces for other endpoints.
+## What this project is responding to
 
-## From a prompt to a direction
+This experiment began as a response to Anthropic's July 2026 article
+[“A global workspace in language models”](https://www.anthropic.com/research/global-workspace)
+and the accompanying paper,
+[“Verbalizable Representations Form a Global Workspace in Language Models”](https://transformer-circuits.pub/2026/workspace/).
 
-An **endpoint** is just a number calculated from the model's output. For the
-prompt `The capital of France is`, one endpoint could be the score for `Paris`.
-A stricter endpoint would be the score for `Paris` minus the score for `London`.
+Anthropic's Jacobian lens, or J-lens, finds a direction for each vocabulary
+token at each layer. It estimates that direction by averaging how a small
+activation change would affect the chance of producing the token now or later,
+across a large collection of contexts. The token-linked directions collectively
+define what the paper calls J-space.
 
-We took the gradient of that number with respect to the model's hidden state at
-one layer. The gradient is an arrow: locally, it shows the change to the hidden
-state that would increase the endpoint fastest. It is sometimes called an
-endpoint gradient.
+The paper then uses direct swaps, ablations, and structural analyses to argue
+that these verbalizable representations support report, deliberate modulation,
+some internal reasoning, flexible reuse, and selective routing for flexible
+rather than automatic processing. Those results motivate its global-workspace
+interpretation.
 
-![Three steps from an endpoint gradient to a fitted space and a held-out projection](assets/endpoint-gradient-explainer.png)
+Our response asks a narrower prior question: **how much of J-space's apparent
+geometric specialness follows from defining directions through an output
+endpoint?** If factual recall, translation, certainty, safety, syntax, and
+arbitrary word choices also produce recurring directions under a comparable
+procedure, coherent endpoint geometry alone cannot establish that verbal-target
+directions are unique.
 
-We collected these arrows for 13 families, including verbal targets, random
-words, reasoning, factual recall, translation, sentiment, safety, uncertainty,
-planning, code, and syntax. The examples used to test a space were kept separate
-from the examples used to construct it.
+| | Anthropic study | This pilot |
+|---|---|---|
+| Question | Do verbalizable representations function as a global workspace? | Are verbal-target directions more concentrated than directions defined by other answer scores? |
+| Object | Token-indexed sparse frame: corpus-averaged J-lens vectors used in sparse, non-negative combinations | Ordinary linear space: prompt-specific gradients grouped by endpoint family and summarized with SVD |
+| Evidence | Readouts, causal swaps, ablations, flexible reuse, task selectivity, layer structure, and broadcast connectivity | Percentage captured, one-versus-eight-direction sweeps, random lines, endpoint-family controls, and a second small model |
+| Models | Production Claude 4.5 and 4.6 families across the paper's experiments | GPT-2 small and Qwen2.5-0.5B, at one layer each |
 
-To construct a space, we used singular value decomposition to find the
-directions most often shared by the training gradients. **Rank one** means
-keeping a single line through the hidden-state space. Rank two gives a plane.
-Rank eight keeps eight independent directions. Rank here describes the size of
-the fitted space, not the number of neurons involved.
+**This is not a direct replication or refutation.** The paper explicitly
+describes J-space as a sparse subframe, not a low-rank linear subspace; its
+token-direction matrix can be full-rank. “One direction” here means one SVD
+direction summarizing eight prompt-specific gradients. It is our compression
+test, not Anthropic's definition of J-space.
 
-## How the spaces were scored
+## From one example to a fitted direction
 
-For each held-out gradient, we measured the fraction of its squared length that
-fell inside a fitted space. A score of 20% means that the space captured 20% of
-that gradient's squared magnitude. This is **projection energy**.
+For a prompt such as `Grass is often`, we preselect `green` and calculate the
+gradient of its output score with respect to the hidden state at one model
+layer.
 
-The diagonal comparison is the important one: J gradients tested on J-space,
-translation gradients tested on translation-space, and so on. We also tested
-every gradient against the other fitted spaces and against random spaces of the
-same rank. Matching the rank matters because an eight-dimensional space will
-catch more of any vector by chance than a one-dimensional space.
+![A 2D answer-score map, eight fitting gradients, and one new test gradient](assets/endpoint-gradient-explainer.png)
 
-Projection energy measures local linear geometry. It does not measure task
-accuracy, and it is not a substitute for changing the model and observing its
-behaviour.
+The left panel is a 2D contour map, not a 3D plane. Each blue band joins hidden
+states with the same answer score. The red gradient crosses those bands at right
+angles because it points towards the fastest local increase.
 
-## Why so many controls?
+In the middle panel, each blue arrow comes from one of eight fitting examples.
+The red line is their best shared direction. On the right, red is the gradient
+from a new example and green is the part captured by the fitted line.
 
-Finding a J-space is only the first observation. Each control tests a less
-interesting explanation for it.
+- **Rank one:** fit one line.
+- **Rank eight:** fit eight independent directions. A larger space must capture
+  at least as much.
+- **Percentage captured:** split a new arrow into the part along the fitted
+  directions and the part outside, then compare their squared lengths. The
+  technical name is projection energy.
 
-![The alternative explanation tested by each control and what the comparison showed](assets/control-logic.png)
+## What the labels mean
 
-## What happened
+Each row below is a family of 12 examples: eight to fit the directions and four
+different examples to test them.
 
-The first comparison asks where a rank-eight space gets its explanatory power.
+| Chart label | Example | Score being increased |
+|---|---|---|
+| Preselected target word | `Grass is often -> green` | score for `green` |
+| Target vs alternative | `grass, leaf, spring -> green rather than blue` | score(`green`) minus score(`blue`) |
+| Arbitrary word pair | `Arbitrary word choice K -> green rather than river` | the same difference score without a meaningful prompt |
+| Certainty / correctness choice | `Evidence is missing -> uncertain rather than certain` | context-appropriate word minus its alternative |
 
-![Rank-one contribution and the contribution added by directions two through eight for four GPT-2 endpoint families](assets/gpt2-compression.png)
+## Why make all these comparisons?
 
-In GPT-2, one J direction captured 19.3% of held-out J-gradient energy on
-average. Expanding the space from one direction to eight raised the score only
-to 23.5%. The first direction therefore accounted for 82% of the energy
-captured by the rank-eight J-space.
+The first checks rule out simple artifacts. A random line of the same dimension
+tests how much would be captured by chance. Arbitrary word pairs test whether
+the pattern appears whenever we compare two word scores.
 
-Random word endpoints behaved very differently. Their rank-one score was close
-to zero, although their rank-eight space was strong. Random lexical targets do
-have shared geometry, but in this run it took several directions to describe
-it. That control makes the GPT-2 J result more interesting: the first J
-direction was not merely a generic property of scoring words.
+The broader comparison is the experiment's main hypothesis: many kinds of
+answer score may produce their own recurring directions. We fitted spaces for
+12 other endpoint families and repeated the experiment in a second model.
 
-Two results prevent a broader claim. First, uncertainty produced a much
-stronger rank-eight space than J in GPT-2. Second, translation in Qwen was both
-strong and highly compressed: one direction captured 59.0%, compared with
-13.8% for J. Low-dimensional endpoint geometry is therefore not exclusive to
-verbal targets.
+![The question, comparison, and result for each experimental check](assets/control-logic.png)
 
-![Rank-one and rank-eight projection energy for selected endpoint families in GPT-2 and Qwen](assets/cross-model-compression.png)
+## What happened in GPT-2
 
-The definition of the endpoint also mattered. Replacing the raw score for a J
-target with a target-minus-foil margin cut the GPT-2 rank-one score from 19.3%
-to 7.6%, even though its rank-eight score rose. A raw word score and a choice
-between two words probe different geometry. Any claim about J-space needs to
-say which one it means.
+![Direction-one capture and the amount added by directions two through eight](assets/gpt2-compression.png)
 
-## The claim that survives
+The arbitrary-word-pair family went through the same eight-example fit and
+four-example test as the other families. Its first direction captured only
+0.5%, while eight directions captured 28.4%. That large jump means there is no
+single common arrow: different examples line up with different fitted
+directions.
 
-Endpoint-defined spaces appear to be common. J-space is one member of that
-larger class.
+With meaningful prompts and the same target-versus-alternative score type, the
+first direction captured 7.6%. Scoring a target word alone produced the 19.3%
+result. The score definition therefore matters.
 
-Under the GPT-2 setup, verbal target gradients shared a strong first direction;
-the same effect was much weaker for the matched random-word control. The data do
-not establish a universal direction or a privileged internal workspace. They
-do establish a compact, reproducible feature of this particular probe.
+The certainty/correctness family, which includes choices such as
+`certain`/`uncertain` and `true`/`false`, had the largest eight-direction total.
+The preselected-target family put the largest share of its total into direction
+one.
 
-This was a pilot: eight training examples and four held-out examples per family,
-at one layer in each of two small open models. The confidence intervals are
-wide. Larger datasets, layer sweeps, and direct interventions are the next
-tests. This pilot gives future J-space claims a better baseline: build
-comparable spaces for other endpoints, then see how distinctive J remains.
+## What changed in Qwen
 
-The [technical rundown](endpoint-spaces-technical-rundown.md) contains the full
-tables, bootstrap intervals, endpoint definitions, run commands, and
-limitations. The code and saved run artifacts in this repository make each
-number auditable.
+![One-direction and eight-direction results in GPT-2 and Qwen](assets/cross-model-compression.png)
+
+In Qwen, one preselected-target direction captured 13.8%, while eight captured
+18.5%. Direction one again accounted for 75% of the eight-direction total.
+
+Translation choices were much stronger: one direction captured 59.0%, while
+eight captured 78.2%. This is also 75% in direction one, but at a much larger
+absolute scale. Concentration in one direction is not unique to verbal targets.
+
+## Where this leaves the claim
+
+Recurring directions for answer scores appear to be common. GPT-2's
+preselected-target setup has a first direction far above chance, but the result
+depends on the score definition and the model.
+
+Relative to Anthropic's study, this does not challenge the reported causal
+swaps, reasoning effects, task selectivity, or broadcast structure. It changes
+the evidential role of the geometry: coherent or low-dimensional endpoint
+directions should be compared with other endpoint-defined spaces before being
+treated as distinctive evidence for a workspace.
+
+“J-space” is too broad a name for the object measured here. A precise report
+should state the prompt family, answer score, model layer, and number of fitted
+directions. These results do not establish a universal verbal direction, a
+one-dimensional account of language, or a privileged internal workspace.
+
+This was a pilot: eight fitting examples and four new test examples per family,
+at one layer in each of two small open models. The next tests are larger prompt
+sets, layer sweeps, and direct interventions.
+
+The [standalone visual report](is-j-space-special.html) is the easiest version
+to read locally. The [technical rundown](endpoint-spaces-technical-rundown.md)
+contains the full tables, bootstrap intervals, endpoint definitions, and run
+commands.
