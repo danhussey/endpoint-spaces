@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An accessible visual account of the endpoint-spaces experiment and what it says about J-space.">
+  <title>Is J-space special?</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #5f6c78;
+      --rule: #d9e0e5;
+      --soft: #f3f5f6;
+      --blue: #176b9c;
+      --coral: #d1495b;
+      --teal: #25877f;
+      --gold: #d9a521;
+      --page: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .article-header,
+    .prose,
+    .takeaway,
+    .definitions,
+    .footer-note {
+      width: min(100% - 40px, 760px);
+      margin-inline: auto;
+    }
+
+    .article-header {
+      padding: 72px 0 38px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .eyebrow {
+      margin: 0 0 22px;
+      color: var(--coral);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 4.8rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .dek {
+      max-width: 680px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: 1.22rem;
+      line-height: 1.5;
+    }
+
+    .takeaway {
+      margin-top: 42px;
+      padding: 23px 0 23px 24px;
+      border-left: 4px solid var(--coral);
+      font-size: 1.08rem;
+      line-height: 1.55;
+    }
+
+    .takeaway strong {
+      font-weight: 600;
+    }
+
+    .prose {
+      padding-top: 26px;
+    }
+
+    h2 {
+      margin: 64px 0 18px;
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 1.15em;
+    }
+
+    code {
+      padding: 0.08em 0.3em;
+      background: var(--soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    .equation {
+      margin: 28px 0;
+      padding: 18px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      color: var(--blue);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.02rem;
+      text-align: center;
+    }
+
+    .definitions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 34px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .definition {
+      padding: 18px 20px 20px 0;
+    }
+
+    .definition + .definition {
+      padding-left: 20px;
+      border-left: 1px solid var(--rule);
+    }
+
+    .definition b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .definition span {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    figure {
+      width: min(100% - 24px, 1180px);
+      margin: 42px auto 58px;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--rule);
+    }
+
+    figcaption {
+      max-width: 920px;
+      margin: 12px auto 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    figcaption b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .result-line {
+      margin: 32px 0;
+      padding: 20px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font-size: 1.15rem;
+    }
+
+    .result-line .j {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .result-line .other {
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .limits {
+      margin-top: 30px;
+      padding: 24px;
+      background: var(--soft);
+      border-top: 3px solid var(--gold);
+    }
+
+    .limits h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+
+    .limits ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .limits li + li {
+      margin-top: 8px;
+    }
+
+    .footer-note {
+      margin-top: 72px;
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-note a {
+      color: var(--blue);
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 680px) {
+      html {
+        font-size: 16px;
+      }
+
+      .article-header {
+        padding-top: 42px;
+      }
+
+      .definitions {
+        grid-template-columns: 1fr;
+      }
+
+      .definition,
+      .definition + .definition {
+        padding: 15px 0;
+        border-left: 0;
+      }
+
+      .definition + .definition {
+        border-top: 1px solid var(--rule);
+      }
+
+      figure {
+        width: 100%;
+        margin-top: 34px;
+      }
+
+      figure img {
+        border-right: 0;
+        border-left: 0;
+      }
+
+      figcaption {
+        padding-inline: 20px;
+      }
+
+      .limits {
+        margin-inline: -8px;
+      }
+    }
+
+    @media print {
+      .article-header {
+        padding-top: 24px;
+      }
+
+      figure {
+        break-inside: avoid;
+      }
+
+      a {
+        color: inherit;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="article-header">
+      <p class="eyebrow">Endpoint Spaces · Visual report</p>
+      <h1>Is J-space special?</h1>
+      <p class="dek">We looked for the hidden-state directions that make particular answers more likely. J-space appeared, but it had company.</p>
+    </header>
+
+    <aside class="takeaway">
+      <strong>The short version:</strong> GPT-2's verbal targets share a strong first direction. That effect is weak for random words, but stronger endpoint spaces appear elsewhere. Qwen's translation space is the clearest counterexample to a unique J-space.
+    </aside>
+
+    <article class="prose">
+      <h2>Start with one answer</h2>
+      <p>Take the prompt <code>The capital of France is</code>. The model assigns a score to every possible next token. Choose the score for <code>Paris</code>, then ask how the model's hidden state would need to change to raise it.</p>
+      <p>The answer is a gradient: an arrow through hidden-state space. It points in the local direction that increases the chosen answer score fastest.</p>
+      <div class="equation" aria-label="Endpoint gradient equals the derivative of answer score with respect to hidden state">endpoint gradient = ∂ answer score / ∂ hidden state</div>
+    </article>
+
+    <figure>
+      <img src="assets/endpoint-gradient-explainer.png" alt="A three-panel diagram. First, an endpoint gradient points from a hidden state toward a higher answer score. Second, gradients from several training prompts align around a fitted rank-one line. Third, a held-out gradient is split into a component captured by that line and a component outside it." width="2288" height="855">
+      <figcaption><b>Figure 1.</b> Each training prompt supplies an arrow. SVD finds the direction or directions they share. We then test the fitted space using gradients from prompts that were not used to construct it.</figcaption>
+    </figure>
+
+    <section class="definitions" aria-label="Key definitions">
+      <div class="definition">
+        <b>Rank one</b>
+        <span>Keep one shared line through the hidden-state space.</span>
+      </div>
+      <div class="definition">
+        <b>Rank eight</b>
+        <span>Keep eight independent directions. A larger space captures more by construction.</span>
+      </div>
+      <div class="definition">
+        <b>Projection energy</b>
+        <span>The fraction of a new gradient's squared length that falls inside the fitted space.</span>
+      </div>
+    </section>
+
+    <article class="prose">
+      <h2>Finding a space is not enough</h2>
+      <p>A good J-on-J score could have several ordinary explanations. Perhaps any low-rank slice catches some gradient by chance. Perhaps all word scores share the same geometry. Perhaps any endpoint family produces a tidy space. The controls were chosen to separate those possibilities.</p>
+    </article>
+
+    <figure>
+      <img src="assets/control-logic.png" alt="A table-like diagram showing five alternative explanations, their comparisons, and outcomes: same-rank random spaces do not explain J; random words do not reproduce the GPT-2 rank-one result; endpoint score definition matters; low-dimensional spaces are not exclusive to J; and the pattern changes across models." width="2370" height="1165" loading="lazy">
+      <figcaption><b>Figure 2.</b> Each comparison narrows the claim. The last two controls rule out the broadest reading: low-dimensional endpoint spaces are neither exclusive to J nor stable in the same form across models.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>The GPT-2 result</h2>
+      <p>In GPT-2 small, one J direction captured 19.3% of held-out J-gradient energy. Expanding from one direction to eight raised the score only to 23.5%. The first direction therefore accounts for 82% of what the rank-eight J-space captures.</p>
+      <p>Random words look different. Their rank-one score is 0.5%, while their rank-eight score reaches 28.4%. They have shared geometry, but it is spread across several directions.</p>
+    </article>
+
+    <figure>
+      <img src="assets/gpt2-compression.png" alt="A horizontal stacked bar chart for four GPT-2 endpoint families. J target has 19.3 percent at rank one and 23.5 percent at rank eight. J target-minus-foil has 7.6 and 26.1 percent. Random words have 0.5 and 28.4 percent. Uncertainty has 9.6 and 59.6 percent." width="2071" height="1006" loading="lazy">
+      <figcaption><b>Figure 3.</b> Blue is the energy captured by direction one. Gold is what directions two through eight add. J is weaker in total than uncertainty, but far more of its fitted-space score is concentrated in its first direction.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <div class="result-line">
+        <span class="j">J is compressed in GPT-2.</span>
+        <span class="other">Compression is not unique to J.</span>
+      </div>
+      <p>The Qwen run changes the emphasis. Its J-space is still compressed: rank one captures 13.8%, compared with 18.5% at rank eight. But translation is much stronger. One translation direction captures 59.0%, and eight capture 78.2%.</p>
+    </article>
+
+    <figure>
+      <img src="assets/cross-model-compression.png" alt="A dumbbell chart comparing rank-one and rank-eight projection energy. GPT-2 J is 19.3 and 23.5 percent; GPT-2 random words are 0.5 and 28.4 percent; Qwen J is 13.8 and 18.5 percent; Qwen random words are 8.2 and 32.9 percent; Qwen translation is 59.0 and 78.2 percent." width="2075" height="1086" loading="lazy">
+      <figcaption><b>Figure 4.</b> A short gap between the blue and red points means most of the rank-eight score was already present at rank one. J is compressed in both models, but Qwen's translation space is considerably stronger.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>The claim that survives</h2>
+      <p>Endpoint-defined spaces appear to be common. Under this GPT-2 probe, verbal target gradients share a notably strong first direction that is almost absent from the random-word control. That is a specific result about local gradient geometry.</p>
+      <p>It does not establish a universal verbal direction, a one-dimensional account of language, or a privileged internal workspace. The endpoint definition also changes the result: using a target-minus-foil score cuts GPT-2's J rank-one value from 19.3% to 7.6%.</p>
+
+      <aside class="limits">
+        <h2>What this pilot cannot settle</h2>
+        <ul>
+          <li>We used eight training prompts and four held-out prompts per family.</li>
+          <li>We tested one layer in two small open models.</li>
+          <li>Projection energy is a local linear measure, not a causal intervention.</li>
+          <li>The next useful tests are larger prompt sets, layer sweeps, and direct interventions.</li>
+        </ul>
+      </aside>
+    </article>
+
+    <footer class="footer-note">
+      Full methods, bootstrap intervals, endpoint definitions, and run commands are in the <a href="endpoint-spaces-technical-rundown.md">technical rundown</a>. The concise writing plan is in the <a href="blog-brief.md">article brief</a>.
+    </footer>
+  </main>
+</body>
+</html>
